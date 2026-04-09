@@ -145,8 +145,7 @@ export default function ExpandedMonth({ month, onClose, onChangeMonth }: any) {
                             </div>
                         ))}
                     </div>
-
-                    <div className="grid grid-cols-7 gap-1 sm:gap-2 md:gap-2">            {daysArray.map((day, i) => {
+                    <div className="grid grid-cols-7 gap-2 sm:gap-3 md:gap-4 px-2">     {daysArray.map((day, i) => {
                         if (!day) return <div key={i} />;
 
                         const dayEvents = events.filter(
@@ -178,7 +177,7 @@ export default function ExpandedMonth({ month, onClose, onChangeMonth }: any) {
                                     setOpen(true);
                                 }}
                                 className={`h-12 sm:h-14 md:h-18 aspect-square rounded-xl 
-flex flex-col items-center justify-start p-6 gap-1
+flex flex-col items-center justify-start p-1 sm:p-2 md:p-3 gap-1
 bg-white/5 hover:bg-white/10 transition-all duration-200
                   ${day === today.getDate() && isCurrentMonth ? "border border-purple-400" : ""}
                   ${editingEvent?.start === day ? "ring-2 ring-purple-500" : ""}
