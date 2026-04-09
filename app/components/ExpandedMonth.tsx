@@ -151,7 +151,7 @@ export default function ExpandedMonth({ month, onClose, onChangeMonth }: any) {
 
                         const dayEvents = events.filter(
                             (e) =>
-                                e.month === month &&
+                                e.month?.toLowerCase() === month.toLowerCase() &&
                                 day >= e.start &&
                                 day <= e.end
                         );
@@ -178,7 +178,7 @@ export default function ExpandedMonth({ month, onClose, onChangeMonth }: any) {
                                     setOpen(true);
                                 }}
                                 className={`h-12 sm:h-14 md:h-18 aspect-square rounded-xl 
-flex flex-col items-center justify-start pt-2 gap-1
+flex flex-col items-center justify-start p-6 gap-1
 bg-white/5 hover:bg-white/10 transition-all duration-200
                   ${day === today.getDate() && isCurrentMonth ? "border border-purple-400" : ""}
                   ${editingEvent?.start === day ? "ring-2 ring-purple-500" : ""}
